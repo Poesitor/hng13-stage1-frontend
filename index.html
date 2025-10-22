@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Profile Card</title>
+    <title>Profile Application</title>
     <link rel="stylesheet" href="styles.css" />
     <link
       rel="stylesheet"
@@ -11,104 +11,303 @@
     />
   </head>
   <body>
-    <article data-testid="test-profile-card" class="profile-card">
-      <header>
-        <h2 data-testid="test-user-name">Abdulazeem Bakare</h2>
-      </header>
+    <!-- Navigation -->
+    <nav class="main-nav" aria-label="Main navigation">
+      <div class="nav-container">
+        <a href="#" class="logo">ProfileApp</a>
+        <button
+          class="mobile-menu-btn"
+          aria-label="Toggle menu"
+          aria-expanded="false"
+        >
+          <i class="fas fa-bars"></i>
+        </button>
+        <ul class="nav-links">
+          <li>
+            <a href="#" class="nav-link active" data-page="profile">Profile</a>
+          </li>
+          <li><a href="#" class="nav-link" data-page="contact">Contact</a></li>
+          <li><a href="#" class="nav-link" data-page="about">About Me</a></li>
+        </ul>
+      </div>
+    </nav>
 
-      <div class="profile-main">
-        <figure class="avatar-container">
-          <img
-            data-testid="test-user-avatar"
-            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqhu20xliGGh4gAvppMgCQGxLLySjnJqA0AQ&s"
-            alt="Profile photo of Abdulazeem Bakare"
-          />
-          <figcaption>Abdulazeem Bakare's Avatar</figcaption>
-        </figure>
+    <!-- Page Container -->
+    <div class="page-container">
+      <!-- Profile Page -->
+      <main
+        class="page active"
+        id="profile-page"
+        data-testid="test-profile-card"
+      >
+        <article class="profile-card">
+          <header>
+            <h2 data-testid="test-user-name">Abdulazeem Bakare</h2>
+          </header>
 
-        <div class="profile-content">
-          <section class="bio-section">
-            <p data-testid="test-user-bio">
-              Azeem is a passionate frontend developer with over 50 years of
-              experience in building accessible web applications. He enjoys
-              creating user-friendly interfaces and exploring new technologies.
+          <div class="profile-main">
+            <figure class="avatar-container">
+              <img
+                data-testid="test-user-avatar"
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqhu20xliGGh4gAvppMgCQGxLLySjnJqA0AQ&s"
+                alt="Profile photo of Abdulazeem"
+              />
+              <figcaption>Abdulazeem's Avatar</figcaption>
+            </figure>
+
+            <div class="profile-content">
+              <section class="bio-section">
+                <p data-testid="test-user-bio">
+                  Abdulazeem, also called "The Poesitor" is a Software Engineer
+                  with over 5 million years of experience in building accessible
+                  web applications. He enjoys creating solutions to complex
+                  problems and exploring new technologies.
+                </p>
+              </section>
+
+              <div class="time-display">
+                <p>
+                  Current Time (ms): <span data-testid="test-user-time"></span>
+                </p>
+              </div>
+
+              <nav
+                data-testid="test-user-social-links"
+                aria-label="Social media links"
+              >
+                <ul class="social-links">
+                  <li>
+                    <a
+                      data-testid="test-user-social-twitter"
+                      href="https://x.com/poesitor"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Twitter"
+                      ><i class="fab fa-twitter"></i
+                    ></a>
+                  </li>
+                  <li>
+                    <a
+                      data-testid="test-user-social-linkedin"
+                      href="https://www.linkedin.com/in/abdulazeem-bakare-34118a31b"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="LinkedIn"
+                      ><i class="fab fa-linkedin-in"></i
+                    ></a>
+                  </li>
+                  <li>
+                    <a
+                      data-testid="test-user-social-github"
+                      href="https://github.com/poesitor"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="GitHub"
+                      ><i class="fab fa-github"></i
+                    ></a>
+                  </li>
+                </ul>
+              </nav>
+            </div>
+          </div>
+
+          <div class="lists-container">
+            <section class="list-section" aria-labelledby="hobbies-heading">
+              <h3 id="hobbies-heading"><i class="fas fa-heart"></i> Hobbies</h3>
+              <ul data-testid="test-user-hobbies">
+                <li>Sleeping</li>
+                <li>Reading Comics/manga</li>
+                <li>Watching Movies</li>
+              </ul>
+            </section>
+
+            <section class="list-section" aria-labelledby="dislikes-heading">
+              <h3 id="dislikes-heading">
+                <i class="fas fa-thumbs-down"></i> Dislikes
+              </h3>
+              <ul data-testid="test-user-dislikes">
+                <li>Noise</li>
+                <li>Sapa</li>
+                <li>Stress</li>
+              </ul>
+            </section>
+          </div>
+
+          <!-- Optional: Avatar upload for dynamic image -->
+          <div class="upload-section">
+            <label for="avatar-upload"
+              ><i class="fas fa-cloud-upload-alt"></i> Upload Avatar:</label
+            >
+            <input type="file" id="avatar-upload" accept="image/*" />
+          </div>
+        </article>
+      </main>
+
+      <!-- Contact Page -->
+      <main class="page" id="contact-page" data-testid="test-contact-page">
+        <div class="contact-form">
+          <h2>Contact Us</h2>
+          <form id="contact-form">
+            <div class="form-group">
+              <label for="contact-name">Full Name</label>
+              <input
+                type="text"
+                id="contact-name"
+                class="form-control"
+                data-testid="test-contact-name"
+                aria-describedby="name-error"
+                required
+              />
+              <div
+                id="name-error"
+                class="error-message"
+                data-testid="test-contact-error-name"
+              >
+                Please enter your full name
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="contact-email">Email</label>
+              <input
+                type="email"
+                id="contact-email"
+                class="form-control"
+                data-testid="test-contact-email"
+                aria-describedby="email-error"
+                required
+              />
+              <div
+                id="email-error"
+                class="error-message"
+                data-testid="test-contact-error-email"
+              >
+                Please enter a valid email address
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="contact-subject">Subject</label>
+              <input
+                type="text"
+                id="contact-subject"
+                class="form-control"
+                data-testid="test-contact-subject"
+                aria-describedby="subject-error"
+                required
+              />
+              <div
+                id="subject-error"
+                class="error-message"
+                data-testid="test-contact-error-subject"
+              >
+                Please enter a subject
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="contact-message">Message</label>
+              <textarea
+                id="contact-message"
+                class="form-control"
+                data-testid="test-contact-message"
+                aria-describedby="message-error"
+                required
+              ></textarea>
+              <div
+                id="message-error"
+                class="error-message"
+                data-testid="test-contact-error-message"
+              >
+                Message must be at least 10 characters long
+              </div>
+            </div>
+
+            <button type="submit" class="btn" data-testid="test-contact-submit">
+              Send Message
+            </button>
+
+            <div class="success-message" data-testid="test-contact-success">
+              Thank you for your message! We'll get back to you soon.
+            </div>
+          </form>
+        </div>
+      </main>
+
+      <!-- About Me Page -->
+      <main class="page" id="about-page" data-testid="test-about-page">
+        <div class="about-page">
+          <h2>About Me</h2>
+
+          <section class="about-section" aria-labelledby="bio-heading">
+            <h3 id="bio-heading">My Journey</h3>
+            <p data-testid="test-about-bio">
+              I'm a passionate software engineer with a strong focus on creating
+              software solutions to business needs by providing user-friendly
+              web experiences. My journey in web development started during my
+              university years, and I've been continuously learning and growing
+              ever since. I believe in the power of technology to solve
+              real-world problems and improve people's lives.
             </p>
           </section>
 
-          <div class="time-display">
-            <p>Current Time (ms): <span data-testid="test-user-time"></span></p>
-          </div>
-
-          <nav
-            data-testid="test-user-social-links"
-            aria-label="Social media links"
-          >
-            <ul class="social-links">
-              <li>
-                <a
-                  data-testid="test-user-social-twitter"
-                  href="https://twitter.com/poesitor"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Twitter"
-                  ><i class="fab fa-twitter"></i
-                ></a>
-              </li>
-              <li>
-                <a
-                  data-testid="test-user-social-linkedin"
-                  href="https://www.linkedin.com/in/abdulazeem-bakare-34118a31b"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="LinkedIn"
-                  ><i class="fab fa-linkedin-in"></i
-                ></a>
-              </li>
-              <li>
-                <a
-                  data-testid="test-user-social-github"
-                  href="https://github.com/Poesitor"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="GitHub"
-                  ><i class="fab fa-github"></i
-                ></a>
-              </li>
+          <section class="about-section" aria-labelledby="goals-heading">
+            <h3 id="goals-heading">Goals in This Program</h3>
+            <p data-testid="test-about-goals">
+              My primary goals in this program are to deepen my understanding of
+              what I know about software engineering, and expose my self to
+              other fields I have never ventured into. e.g., DevOps
+            </p>
+            <ul>
+              <li>Building complex, scalable applications</li>
+              <li>Learning advanced state management techniques</li>
+              <li>Improving my testing and debugging skills</li>
+              <li>Improving my teamwork and collaboration skills</li>
+              <li>Contributing to open-source projects</li>
             </ul>
-          </nav>
+          </section>
+
+          <section class="about-section" aria-labelledby="confidence-heading">
+            <h3 id="confidence-heading">Areas of Low Confidence</h3>
+            <p data-testid="test-about-confidence">
+              While I know the basics of software engneering and development, I
+              a far from perfect, and there are still many things I don't know.
+              For example in frontend development:
+            </p>
+            <ul>
+              <li>Advanced performance optimization techniques</li>
+              <li>Complex CSS animations and transitions</li>
+              <li>Web accessibility beyond the basics</li>
+              <li>Backend integration patterns</li>
+            </ul>
+          </section>
+
+          <section class="about-section" aria-labelledby="future-heading">
+            <h3 id="future-heading">Note to Future Self</h3>
+            <p data-testid="test-about-future-note">
+              Remember why you started this journey. Stay curious, keep
+              learning, and don't be afraid to make mistakes. Every challenge is
+              an opportunity to grow. Focus on creating meaningful work that
+              makes a difference, and always prioritize user experience and
+              accessibility.
+            </p>
+          </section>
+
+          <section class="about-section" aria-labelledby="extra-heading">
+            <h3 id="extra-heading">Extra Thoughts</h3>
+            <p data-testid="test-about-extra">
+              I'm particularly interested in the possibility of providing an
+              easier way for people to make animations, and I hope to provide a
+              solution better than existing ones over the course of my career
+            </p>
+          </section>
         </div>
-      </div>
+      </main>
+    </div>
 
-      <div class="lists-container">
-        <section class="list-section" aria-labelledby="hobbies-heading">
-          <h3 id="hobbies-heading"><i class="fas fa-heart"></i> Hobbies</h3>
-          <ul data-testid="test-user-hobbies">
-            <li>Calisthenics</li>
-            <li>Movies</li>
-            <li>Comics</li>
-          </ul>
-        </section>
-
-        <section class="list-section" aria-labelledby="dislikes-heading">
-          <h3 id="dislikes-heading">
-            <i class="fas fa-thumbs-down"></i> Dislikes
-          </h3>
-          <ul data-testid="test-user-dislikes">
-            <li>Noise/crowds</li>
-            <li>Heat</li>
-            <li>Stress</li>
-          </ul>
-        </section>
-      </div>
-
-      <!-- Optional: Avatar upload for dynamic image -->
-      <div class="upload-section">
-        <label for="avatar-upload"
-          ><i class="fas fa-cloud-upload-alt"></i> Upload Avatar:</label
-        >
-        <input type="file" id="avatar-upload" accept="image/*" />
-      </div>
-    </article>
+    <footer>
+      <p>&copy; 2023 Profile Application. All rights reserved.</p>
+    </footer>
 
     <script src="script.js"></script>
   </body>
